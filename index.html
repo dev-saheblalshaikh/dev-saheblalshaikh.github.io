@@ -889,12 +889,13 @@
 
           <div class="prose">
             <p>
-              I'm a BCA Graduate from 2026 batch with 8.85/10 GPA working toward a Java Developer and Cloud Computing
+              I'm a BCA Graduate from 2026 batch with 8.85/10 CGPA working toward a Java Developer and Cloud Computing
               based role. My interest sits at the point where applications meet the Cloud Platforms and talking to MySQL
               or Oracle properly.</p>
             <p>Lately that's extended into infrastructure: taking a project past "runs on my machine" and onto an actual
-              AWS EC2 instance, containerized and reachable on the open internet. My latest project, a distributed job
-              scheduler, goes further into how backend systems behave under concurrency, failure and load. I hold the AWS Cloud Practitioner
+              AWS EC2 instance, containerized and reachable on the open internet. A distributed job
+              scheduler took me into how backend systems behave under concurrency, failure and load, and my latest
+              project, PolyDub, connects a Spring Boot API to a Python worker that dubs videos. I hold the AWS Cloud Practitioner
               (CLF-02) and Azure Fundamentals (AZ-900) certifications, which back up the cloud half of that.</p>
           </div>
         </section>
@@ -913,6 +914,7 @@
             <span class="chip">Object-Oriented Programming</span>
             <span class="chip">SQL</span>
             <span class="chip">C</span>
+            <span class="chip">Python</span>
           </div>
 
           <div class="section-title">// databases</div>
@@ -934,6 +936,7 @@
             <span class="chip">Prometheus</span>
             <span class="chip">Grafana</span>
             <span class="chip">Linux (Ubuntu)</span>
+            <span class="chip">JUnit &amp; pytest</span>
           </div>
 
           <div class="section-title">// daily tools</div>
@@ -956,8 +959,34 @@
 
           <div class="card">
             <div class="card-head">
-              <span class="card-title">Distributed Job Scheduler</span>
+              <span class="card-title">PolyDub</span>
               <span class="card-tag">latest project</span>
+            </div>
+            <div class="stack-row">
+              <span class="stack-tag">Java 25</span>
+              <span class="stack-tag">Spring Boot</span>
+              <span class="stack-tag">MySQL 8.4</span>
+              <span class="stack-tag">Python</span>
+              <span class="stack-tag">FastAPI</span>
+              <span class="stack-tag">Whisper + pyannote</span>
+              <span class="stack-tag">Gemini</span>
+              <span class="stack-tag">Docker Compose</span>
+              <span class="stack-tag">GitHub Actions</span>
+            </div>
+            <p>A video dubbing tool that turns my own interview recordings from YouTube into English, Hindi or Marathi.
+              It identifies each speaker, translates what they say and gives each one a separate preset voice.</p>
+            <p>A Spring Boot API handles login, per-user jobs and downloads, and hands the CPU-heavy media and ML work to
+              a FastAPI worker. The web UI shows live job progress and can dub just a selected part of a video.</p>
+            <div class="card-links">
+              <a href="https://youtu.be/t1LAJoYw5Xc" target="_blank" rel="noopener">Demo Video ↗</a>
+              <a href="https://github.com/dev-saheblalshaikh/polydub" target="_blank" rel="noopener">GitHub ↗</a>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <span class="card-title">Distributed Job Scheduler</span>
+              <span class="card-tag neutral">backend systems</span>
             </div>
             <div class="stack-row">
               <span class="stack-tag">Java</span>
@@ -973,7 +1002,7 @@
               that keep failing, and lease-based crash recovery that re-queues work from failed workers.</p>
             <p>Benchmarked on a laptop with 5,000 jobs: throughput rose from 70 to 556 jobs/s by adding workers and
               tuning batch size, with zero lost or duplicated jobs. Monitored with Prometheus and Grafana, covered by
-              39 tests and a green GitHub Actions pipeline, and fronted by a Caddy reverse proxy with a public demo API.</p>
+              39 tests and a green GitHub Actions pipeline, and fronted by a Caddy reverse proxy, with a built-in demo page.</p>
             <div class="card-links">
               <a href="https://github.com/dev-saheblalshaikh/distributed-job-scheduler" target="_blank" rel="noopener">GitHub ↗</a>
             </div>
@@ -997,7 +1026,6 @@
               passwords). Backend and database are containerized with Docker Compose and deployed to a live AWS EC2
               instance behind an Elastic IP, with a React front end for creating and managing links. Diagnosed CPU-credit
               exhaustion on a burstable instance from utilization metrics and fixed it by right-sizing to t3.small.</p>
-            <!-- in the Projects section, replace the card-links div for URL Shortener -->
             <div class="card-links">
               <a href="https://linkvaults.duckdns.org/" target="_blank" rel="noopener">Live Demo ↗</a>
               <a href="https://github.com/dev-saheblalshaikh/url-shortener-prod" target="_blank" rel="noopener">GitHub ↗</a>
@@ -1070,8 +1098,7 @@
           </div>
 
           <ul class="contact-list">
-            <li><span class="contact-key">email</span><span class="contact-val"><a href="work.saheblalshaikh@gmail.com"
-                  target="_blank" rel="noopener">work.saheblalshaikh@gmail.com</a></span></li>
+            <li><span class="contact-key">email</span><span class="contact-val"><a href="mailto:work.saheblalshaikh@gmail.com">work.saheblalshaikh@gmail.com</a></span></li>
             <li><span class="contact-key">github</span><span class="contact-val"><a
                   href="https://github.com/dev-saheblalshaikh" target="_blank"
                   rel="noopener">github.com/dev-saheblalshaikh</a></span></li>
@@ -1109,7 +1136,7 @@
           <div class="terminal">
             <div class="term-line"><span class="prompt">$</span> <span class="term-cmd">ssh -i saheblal-key.pem ubuntu@&lt;elastic-ip&gt;</span></div>
             <div class="term-line"><span class="prompt">$</span> <span class="term-cmd">git clone https://github.com/dev-saheblalshaikh/url-shortener-prod.git</span></div>
-            <div class="term-line"><span class="prompt">$</span> <span class="term-cmd">cd url-shortener-prod &amp;&amp; cp .env</span></div>
+            <div class="term-line"><span class="prompt">$</span> <span class="term-cmd">cd url-shortener-prod &amp;&amp; cp .env.example .env</span></div>
             <div class="term-line"><span class="prompt">$</span> <span class="term-cmd">docker compose up -d --build</span></div>
             <div class="term-line"><span class="term-out">&nbsp;&nbsp;Creating url-shortener-prod-mysql-1 ... done</span></div>
             <div class="term-line"><span class="term-out">&nbsp;&nbsp;Creating url-shortener-prod-backend-1 ... done</span></div>
@@ -1172,21 +1199,13 @@
             </svg>
           </div>
           <p class="diagram-caption">Three containers, one Compose file, one EC2 host.</p>
-
-          <!-- in the infra section, replace the note paragraph -->
           <p class="note">This is what "deployed" means for the URL Shortener: not a screenshot, an actual instance you
             can visit from a browser at this URL — <a href="https://linkvaults.duckdns.org/" target="_blank"
               rel="noopener">linkvaults.duckdns.org</a>.</p>
-          <div class="section-title" style="margin-top:34px;">// what it actually looks like, live</div>
+          <div class="section-title" style="margin-top:34px;">// deployment architecture</div>
           <div class="shot-wrap" id="shotWrap">
             <img src="AWS URL Shortener Architecture Diagram.png"
-              alt="Screenshot of the URL Shortener running on the deployed EC2 instance"
-              onerror="this.parentElement.classList.add('shot-missing')">
-            <div class="shot-fallback">
-              <p>Add <code>deploy-screenshot.png</code> to the repo, next to <code>index.html</code>, and it'll show
-                here — a screenshot of the app in the browser, or a terminal shot of <code>docker compose ps</code> on
-                the instance both work.</p>
-            </div>
+              alt="AWS architecture of the URL Shortener: DuckDNS to Nginx, Spring Boot and MySQL containers on one EC2 instance">
           </div>
         </section>
 
